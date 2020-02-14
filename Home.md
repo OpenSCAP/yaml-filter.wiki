@@ -1,1 +1,1 @@
-YAML Path definition
+[[YAML Path Definition | YAML Path Definition]]
