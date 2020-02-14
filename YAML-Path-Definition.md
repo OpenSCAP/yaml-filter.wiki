@@ -1,0 +1,87 @@
+### _Proposal for the subset to be supported by the OVAL yamlfilecontent test_
+
+## Overview
+This implementation is a subset of the intersection between [JSONPath](https://goessner.net/articles/JsonPath) and [YAML Path](https://pypi.org/project/yamlpath), and it focuses on addressing elements inside YAML files (node descriptors). The *querying* capabilities are limited to sequence slicing.
+
+Example YAML structure:
+```yaml
+foo:
+  - bar: &bar True
+    first: First Bar
+    second: 2
+    arr: [1, 2, 3]
+  - baz: False
+    other_bar: *bar
+    first: First Baz
+    some.el/here: Delimiters...
+```
+
+Example JSON structure:
+```json
+{
+    "foo": [
+        {
+            "bar": true,
+            "first": "First Bar", 
+            "second": 2,
+            "arr": [1, 2, 3]
+        },
+        {
+            "baz": false,
+            "other_bar": true,
+            "first": "First Baz",
+            "some.el/here": "Delimiters..."
+        }
+    ]
+}
+```
+
+## Delimiters
+Dot-notation is the only supported notation to define path segments. Path segments could also be defined by square brackets (`[`, `]`).
+
+`$.foo[0].bar` or `.foo[0]['bar']` or `['foo'][0].bar`
+
+## Other special symbols
+A path might be prefixed by a single comma (`.`) or a dollar sign and a comma (`$.`). These prefixes are for compatibility with *JSONPath* and are not mandatory.
+
+## Path Segments
+
+#### Key
+`.map.key` or `.map['key']`
+
+```
+.foo[0].second = .['foo'][0]['second']
+== 2
+```
+
+#### Index
+`.array[<number>]`
+
+```
+.foo[0]
+== {"bar": true, "first": "First Bar", "second": 2},
+```
+
+#### Slices (arrays)
+`.array[<number (start index)>:<number (stop index, exclusive)>:<number (stride)>]`
+
+Syntax and behaviour are similar to [Python's slices](https://docs.python.org/2.3/whatsnew/section-slices.html). 
+
+Start is the first inclusive, zero-based element and stop is the last *exclusive* element to select. Either or both can be negative, causing the elements to be selected from the end. Either or both can be omitted, effectively marking the first or the last elements (inclusively).
+
+The stride can be empty, omitted completely or greater than 1.
+
+```
+.foo[0].arr[0:3] = .foo[0].arr[0:] = .foo[0].arr[::1]
+== [1, 2, 3]
+```
+
+#### Anchor
+`.node[&anchor]`
+
+Matches elements with the anchor.
+
+```
+.foo[1].other_bar = .foo[1][&bar] = .foo[0].bar = .foo[0][&bar]
+== True
+```
