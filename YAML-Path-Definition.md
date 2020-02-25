@@ -37,12 +37,12 @@ Example JSON structure:
 ```
 
 ## Delimiters
-Dot-notation is the only supported notation to define path segments. Path segments could also be defined by square brackets (`[`, `]`).
+Dot-notation is the only supported notation to define key path segments. Both key and index path segments could also be defined by square brackets (`[`, `]`).
 
 `$.foo[0].bar` or `.foo[0]['bar']` or `['foo'][0].bar`
 
 ## Other special symbols
-A path might be prefixed by a single comma (`.`) or a dollar sign and a comma (`$.`). These prefixes are for compatibility with *JSONPath* and are not mandatory.
+A path might be prefixed by a dollar sign and a comma (`$`) but this prefix is for compatibility with *JSONPath* and is not mandatory, implicit document root segment would be created internally. Then, if the first segment is a key segment, described in dot-notation, the initial dot (`.`) is also not mandatory.
 
 ## Path Segments
 
@@ -50,7 +50,7 @@ A path might be prefixed by a single comma (`.`) or a dollar sign and a comma (`
 `.map.key` or `.map['key']`
 
 ```
-.foo[0].second = .['foo'][0]['second']
+$.foo[0].second = ['foo'][0]['second']
 == 2
 ```
 
@@ -58,7 +58,7 @@ A path might be prefixed by a single comma (`.`) or a dollar sign and a comma (`
 `.array[<number>]`
 
 ```
-.foo[0]
+$.foo[0]
 == {"bar": true, "first": "First Bar", "second": 2},
 ```
 
@@ -72,16 +72,16 @@ Start is the first inclusive, zero-based element and stop is the last *exclusive
 The stride can be empty, omitted completely or greater than 1.
 
 ```
-.foo[0].arr[0:3] = .foo[0].arr[0:] = .foo[0].arr[::1]
+$.foo[0].arr[0:3] = foo[0].arr[0:] = foo[0].arr[::1]
 == [1, 2, 3]
 ```
 
 #### Anchor
-`.node[&anchor]`
+`&anchor`
 
-Matches elements with the anchor.
+Matches elements starting from the given anchor instead of the document root.
 
 ```
-.foo[1].other_bar = .foo[1][&bar] = .foo[0].bar = .foo[0][&bar]
+$.foo[1].other_bar = &bar = foo[0].bar
 == True
 ```
