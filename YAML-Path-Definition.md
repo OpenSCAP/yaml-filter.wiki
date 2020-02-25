@@ -29,7 +29,7 @@ Example JSON structure:
         {
             "baz": false,
             "other_bar": true,
-            "first": "First Baz",
+            "first": "First Baz",Extended
             "some.el/here": "Delimiters..."
         }
     ]
@@ -65,7 +65,7 @@ $.foo[0]
 #### Sequence Slice
 `.array[<number (start index)>:<number (stop index, exclusive)>:<number (stride)>]`
 
-Syntax and behaviour are similar to [Python's slices](https://docs.python.org/2.3/whatsnew/section-slices.html). 
+Syntax and behaviour are similar to [Python's extended slices](https://docs.python.org/2.3/whatsnew/section-slices.html). 
 
 Start is the first inclusive, zero-based element and stop is the last *exclusive* element to select. Either or both can be negative, causing the elements to be selected from the end. Either or both can be omitted, effectively marking the first or the last elements (inclusively).
 
