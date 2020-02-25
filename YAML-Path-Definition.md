@@ -49,7 +49,7 @@ A path might be prefixed by a dollar sign and a comma (`$`) but this prefix is f
 #### Map Key
 `.map.key` or `.map['key']`
 
-```json
+```python
 $.foo[0].second = ['foo'][0]['second']
 == 2
 ```
@@ -57,7 +57,7 @@ $.foo[0].second = ['foo'][0]['second']
 #### Sequence Index
 `.array[<number>]`
 
-```json
+```python
 $.foo[0]
 == {"bar": true, "first": "First Bar", "second": 2}
 ```
@@ -71,7 +71,7 @@ Start is the first inclusive, zero-based element and stop is the last *exclusive
 
 The stride can be empty, omitted completely or greater than 1.
 
-```json
+```python
 $.foo[0].arr[0:3] = foo[0].arr[0:] = foo[0].arr[::1]
 == [1, 2, 3]
 ```
@@ -81,7 +81,7 @@ $.foo[0].arr[0:3] = foo[0].arr[0:] = foo[0].arr[::1]
 
 Matches elements starting from the given anchor instead of the document root.
 
-```json
+```python
 $.foo[1].other_bar = &bar = foo[0].bar
 == True
 ```
