@@ -59,7 +59,7 @@ $.foo[0].second = ['foo'][0]['second']
 
 ```
 $.foo[0]
-== {"bar": true, "first": "First Bar", "second": 2},
+== {"bar": true, "first": "First Bar", "second": 2}
 ```
 
 #### Slices (arrays)
