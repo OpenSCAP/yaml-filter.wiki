@@ -37,16 +37,16 @@ Example JSON structure:
 ```
 
 ## Delimiters
-Dot-notation is the only supported notation to define key path segments. Both key and index path segments could also be defined by square brackets (`[`, `]`).
+Dot-notation (`.`) is the only supported notation to define key path segments. Both key and index path segments could also be defined by square brackets (`[`, `]`).
 
 `$.foo[0].bar` or `.foo[0]['bar']` or `['foo'][0].bar`
 
 ## Other special symbols
-A path might be prefixed by a dollar sign and a comma (`$`) but this prefix is for compatibility with *JSONPath* and is not mandatory, implicit document root segment would be created internally. Then, if the first segment is a key segment, described in dot-notation, the initial dot (`.`) is also not mandatory.
+A path might be prefixed by a dollar sign and a comma (`$`) but this prefix is for compatibility with *JSONPath* and is not mandatory, implicit document root segment would be created internally. Then, if the first segment is a key segment, described in dot-notation, the initial dot (`.`) is also not mandatory. For example, these paths are equal: `$.el`, `.el`, `el`, `['el']`. And they all address the value stored in the "el" key of the top-most map of the document.
 
-## Path Segments
+## Path Segment Types
 
-#### Key
+#### Map Key
 `.map.key` or `.map['key']`
 
 ```
@@ -54,7 +54,7 @@ $.foo[0].second = ['foo'][0]['second']
 == 2
 ```
 
-#### Index
+#### Sequence Index
 `.array[<number>]`
 
 ```
@@ -62,7 +62,7 @@ $.foo[0]
 == {"bar": true, "first": "First Bar", "second": 2}
 ```
 
-#### Slices (arrays)
+#### Sequence Slice
 `.array[<number (start index)>:<number (stop index, exclusive)>:<number (stride)>]`
 
 Syntax and behaviour are similar to [Python's slices](https://docs.python.org/2.3/whatsnew/section-slices.html). 
