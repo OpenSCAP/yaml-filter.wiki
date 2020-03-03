@@ -69,7 +69,7 @@ Syntax and behaviour are similar to [Python's extended slices](https://docs.pyth
 
 Start is the first inclusive, zero-based element and stop is the last *exclusive* element to select. Either or both can be negative, causing the elements to be selected from the end. Either or both can be omitted, effectively marking the first or the last elements (inclusively).
 
-The stride can be empty, omitted completely or greater than 1.
+The stride can be empty, omitted completely or greater than 0.
 
 ```python
 $.foo[0].arr[0:3] = foo[0].arr[0:] = foo[0].arr[::1]
