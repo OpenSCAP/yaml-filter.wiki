@@ -79,7 +79,7 @@ $.foo[0].arr[0:3] = foo[0].arr[0:] = foo[0].arr[::1]
 #### Anchor
 `&anchor`
 
-Matches elements starting from the given anchor instead of the document root.
+Matches elements starting from the given anchor instead of the document root. This segment is only sensible in paths for YAML documents as there is no anchors/aliases concept in the JSON specification.
 
 ```python
 $.foo[1].other_bar = &bar = foo[0].bar
