@@ -67,9 +67,11 @@ $.foo[0]
 
 Syntax and behaviour are similar to [Python's extended slices](https://docs.python.org/2.3/whatsnew/section-slices.html). 
 
-Start is the first inclusive, zero-based element and stop is the last *exclusive* element to select. Either or both can be negative, causing the elements to be selected from the end. Either or both can be omitted, effectively marking the first or the last elements (inclusively).
+*Start* is the first inclusive, zero-based element and *stop* is the last *exclusive* element to select. Either or both can be negative, causing the elements to be selected from the end. Either or both can be omitted, effectively marking the first or the last elements (inclusively).
 
-The stride can be empty, omitted completely or greater than 0.
+The *stride* can be empty, omitted completely or greater than 0.
+
+If all elements are omitted (`[:]` or `[::]`) the slice is considered to be all-inclusive and equivalent to `[0:MAX_INT:1]`.
 
 ```python
 $.foo[0].arr[0:3] = foo[0].arr[0:] = foo[0].arr[::1]
