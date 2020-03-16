@@ -59,7 +59,7 @@ $.foo[0].second = ['foo'][0]['second']
 
 ```python
 $.foo[0]
-== {"bar": true, "first": "First Bar", "second": 2}
+== {"bar": True, "first": "First Bar", "second": 2}
 ```
 
 #### Sequence Slice
