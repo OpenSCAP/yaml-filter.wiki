@@ -42,7 +42,7 @@ Dot-notation (`.`) is the only supported notation to define key path segments. B
 `$.foo[0].bar` or `.foo[0]['bar']` or `['foo'][0].bar`
 
 ## Other special symbols
-A path might be prefixed by a dollar sign and a dot (`$`, `.`) but this prefix is for compatibility with *JSONPath* and is not mandatory, implicit document root segment would be created internally. Then, if the first segment is a key segment, described in dot-notation, the initial dot (`.`) is also not mandatory. For example, these paths are equal: `$.el`, `.el`, `el`, `['el']`. And they all address the value stored in the "el" key of the top-most map of the document.
+A path might be prefixed by a dollar sign and a dot (`$`, `.`) but this prefix is for compatibility with *JSONPath* and is not mandatory, implicit document root is assumed unless path explicitly starts with an anchor segment (see below). Then, if the first segment is a key segment, described in dot-notation, the initial dot (`.`) is also not mandatory. For example, these paths are equal: `$.el`, `.el`, `el`, `['el']`. And they all address the value stored in the "el" key of the top-most map of the document.
 
 ## Path Segment Types
 
@@ -84,6 +84,6 @@ $.foo[0].arr[0:3] = foo[0].arr[0:] = foo[0].arr[::1]
 Matches elements starting from the given anchor instead of the document root. This segment is only sensible in paths for YAML documents as there is no anchors/aliases concept in the JSON specification.
 
 ```python
-$.foo[1].other_bar = &bar = foo[0].bar
+$.foo[0].bar = &bar
 == True
 ```
