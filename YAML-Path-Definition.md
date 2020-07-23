@@ -54,6 +54,14 @@ $.foo[0].second = ['foo'][0]['second']
 == 2
 ```
 
+#### Map Keys Selection
+`.map['key1','key2']`
+
+```python
+$.foo[0]['first','second'] = ['foo'][0]['first','second']
+== {"first": "First Bar", "second": 2}
+```
+
 #### Sequence Index
 `.array[<number>]`
 
