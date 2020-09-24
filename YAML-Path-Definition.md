@@ -30,19 +30,24 @@ Example JSON structure:
             "baz": false,
             "other_bar": true,
             "first": "First Baz",
-            "some.el/here": "Delimiters..."
+            "some.el/here": "Delimiters...",
+            "bar's": 0,
         }
     ]
 }
 ```
 
 ## Delimiters
-Dot-notation (`.`) is the only supported notation to define key path segments. Both key and index path segments could also be defined by square brackets (`[`, `]`).
+Dot-notation (`.`) is the only supported notation to define *map key* path segments. Both *map key* and *sequence index* path segments could also be defined using square brackets (`[`, `]`). For *map key* and *map keys selection* segments both single (`'`) and double (`"`) quotes are supported, `['key']` is the same as `["key"]` and `['key',"other's key"]` is a valid path segment.
 
-`$.foo[0].bar` or `.foo[0]['bar']` or `['foo'][0].bar`
+For example: `$.foo[0].bar` or `.foo[0]['bar']` or `['foo'][0].bar` or `foo[1]["bar's"]`.
 
 ## Other special symbols
-A path might be prefixed by a dollar sign and a dot (`$`, `.`) but this prefix is for compatibility with *JSONPath* and is not mandatory, implicit document root is assumed unless path explicitly starts with an anchor segment (see below). Then, if the first segment is a key segment, and explicit document root is omitted, the initial dot (`.`) is also not mandatory. For example, these paths are equal: `$.el`, `.el`, `el`, `['el']`. And they all address the value stored in the "el" key of the top-most map of the document.
+A path might be prefixed by a dollar sign and a dot (`$`, `.`), but this prefix is retained for compatibility with *JSONPath* and not mandatory. Implicit *document root* is assumed unless the path explicitly starts with an *anchor* (`&...`) segment (see below for details).
+
+If the first segment is a *map key* segment (and explicit *document root* is omitted) the initial dot (`.`) is also not mandatory.
+
+For example, these paths are equal: `$.el`, `.el`, `el`, `['el']`. And they all address the value stored in the "el" key of the top-most map of the document.
 
 ## Path Segment Types
 
