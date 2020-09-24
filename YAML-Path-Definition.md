@@ -14,6 +14,7 @@ foo:
     other_bar: *bar
     first: First Baz
     some.el/here: Delimiters...
+    "bar's": 0
 ```
 
 Example JSON structure:
@@ -42,12 +43,20 @@ Dot-notation (`.`) is the only supported notation to define *map key* path segme
 
 For example: `$.foo[0].bar` or `.foo[0]['bar']` or `['foo'][0].bar` or `foo[1]["bar's"]`.
 
-## Other special symbols
-A path might be prefixed by a dollar sign and a dot (`$`, `.`), but this prefix is retained for compatibility with *JSONPath* and not mandatory. Implicit *document root* is assumed unless the path explicitly starts with an *anchor* (`&...`) segment (see below for details).
+## Special symbols
+A path might be prefixed by a dollar sign and a dot (`$`, `.`), but this prefix is retained for compatibility with *JSONPath* and not mandatory. Implicit *document r        {
+            "bar": true,
+            "first": "First Bar", 
+            "second": 2,
+            "arr": [1, 2, 3]
+        },
+oot* is assumed unless the path explicitly starts with an *anchor* (`&...`) segment (see below for details).
 
 If the first segment is a *map key* segment (and explicit *document root* is omitted) the initial dot (`.`) is also not mandatory.
 
 For example, these paths are equal: `$.el`, `.el`, `el`, `['el']`. And they all address the value stored in the "el" key of the top-most map of the document.
+
+An asterisk (`*`) as a key name has a special meaning, and treated as an all-inclusive *keys selection* section (see below). That's it, `$.*` would include all keys of the map in the document root. The `[*]` syntax is invalid, use `[:]` to get the same effect for sequences.
 
 ## Path Segment Types
 
@@ -62,9 +71,14 @@ $.foo[0].second = ['foo'][0]['second']
 #### Map Keys Selection
 `.map['key1','key2']`
 
+There is a special syntax for the all-inclusive key selection: `.*`. The `[*]` variant is considered as invalid to evade ambiguity with sequences.
+
 ```python
 $.foo[0]['first','second'] = ['foo'][0]['first','second']
 == {"first": "First Bar", "second": 2}
+
+foo[0]['first','second','bar','arr'] = foo[0].*
+== {"bar": true, "first": "First Bar", "second": 2, "arr": [1, 2, 3]}
 ```
 
 #### Sequence Index
