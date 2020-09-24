@@ -44,13 +44,7 @@ Dot-notation (`.`) is the only supported notation to define *map key* path segme
 For example: `$.foo[0].bar` or `.foo[0]['bar']` or `['foo'][0].bar` or `foo[1]["bar's"]`.
 
 ## Special symbols
-A path might be prefixed by a dollar sign and a dot (`$`, `.`), but this prefix is retained for compatibility with *JSONPath* and not mandatory. Implicit *document r        {
-            "bar": true,
-            "first": "First Bar", 
-            "second": 2,
-            "arr": [1, 2, 3]
-        },
-oot* is assumed unless the path explicitly starts with an *anchor* (`&...`) segment (see below for details).
+A path might be prefixed by a dollar sign and a dot (`$`, `.`), but this prefix is retained for compatibility with *JSONPath* and not mandatory. Implicit *document root* is assumed unless the path explicitly starts with an *anchor* (`&...`) segment (see below for details).
 
 If the first segment is a *map key* segment (and explicit *document root* is omitted) the initial dot (`.`) is also not mandatory.
 
