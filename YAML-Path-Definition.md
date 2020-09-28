@@ -50,7 +50,7 @@ If the first segment is a *map key* segment (and explicit *document root* is omi
 
 For example, these paths are equal: `$.el`, `.el`, `el`, `['el']`. And they all address the value stored in the "el" key of the top-most map of the document.
 
-An asterisk (`*`) as a key name has a special meaning, and treated as an all-inclusive *keys selection* section (see below). That's it, `$.*` would include all keys of the map in the document root. The `[*]` syntax is invalid, use `[:]` to get the same effect for sequences.
+An asterisk (`*`) as a key name has a special meaning, and treated as an all-inclusive *keys selection* section (see below). That's it, `$.*` expression would include all keys of the map in the document root. The `[*]` syntax is invalid, use `[:]` to get the same effect for sequences (include all indices).
 
 ## Path Segment Types
 
@@ -63,9 +63,9 @@ $.foo[0].second = ['foo'][0]['second']
 ```
 
 #### Map Keys Selection
-`.map['key1','key2']`
+`.map['key1','key2',...'keyN']`
 
-There is a special syntax for the all-inclusive key selection: `.*`. The `[*]` variant is considered as invalid to evade ambiguity with sequences.
+Special syntax for the all-inclusive key selection: `.*`. There is no `[*]` variant of this syntax.
 
 ```python
 $.foo[0]['first','second'] = ['foo'][0]['first','second']
@@ -83,19 +83,13 @@ $.foo[0]
 == {"bar": True, "first": "First Bar", "second": 2}
 ```
 
-#### Sequence Slice
-`.array[<number (start index)>:<number (stop index, exclusive)>:<number (stride)>]`
+#### Sequence Indices Set
+`.array[<number>,<number>,...<number>]`
 
-Syntax and behaviour are similar to [Python's extended slices](https://docs.python.org/2.3/whatsnew/section-slices.html). 
-
-*Start* is the first inclusive, zero-based element and *stop* is the last *exclusive* element to select. Either or both can be negative, causing the elements to be selected from the end. Either or both can be omitted, effectively marking the first or the last elements (inclusively).
-
-The *stride* can be empty, omitted completely or greater than 0.
-
-If all elements are omitted (`[:]` or `[::]`) the slice is considered to be all-inclusive and equivalent to `[0:MAX_INT:1]`.
+Special syntax for the all-inclusive indices set: `[:]`.
 
 ```python
-$.foo[0].arr[0:3] = foo[0].arr[0:] = foo[0].arr[::1]
+$.foo[0].arr[0,1,2] = foo[0].arr[:]
 == [1, 2, 3]
 ```
 
