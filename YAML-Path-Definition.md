@@ -76,7 +76,7 @@ foo[0]['first','second','bar','arr'] = foo[0].*
 ```
 
 #### Sequence Index
-`.array[<number>]`
+`.array[<zero or positive number>]`
 
 ```python
 $.foo[0]
@@ -84,7 +84,7 @@ $.foo[0]
 ```
 
 #### Sequence Indices Set
-`.array[<number>,<number>,...<number>]`
+`.array[<zero or positive number>,<zero or positive number>,...<zero or positive number>]`
 
 Special syntax for the all-inclusive indices set: `[:]`.
 
