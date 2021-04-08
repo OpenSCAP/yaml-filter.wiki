@@ -1,1 +1,1 @@
-[[YAML Path Definition | YAML Path Definition]]
+[YAML Path Definition (v1)](https://github.com/OpenSCAP/yaml-filter/blob/master/docs/yaml_path_v1.md)
