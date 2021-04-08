@@ -1,6 +1,8 @@
 ### _Proposal for the subset to be supported by the OVAL yamlfilecontent test_
 
-### v1.0.0 2020-09-28
+The up-to-date documentation is here: [YAML Path Definition (v1)](https://github.com/OpenSCAP/yaml-filter/blob/master/docs/yaml_path_v1.md)
+
+### v1.0.0 2020-09-28 (OBSOLETE)
 
 ## Overview
 This implementation is a subset of the intersection between [JSONPath](https://goessner.net/articles/JsonPath) and [YAML Path](https://pypi.org/project/yamlpath), and it focuses on addressing elements inside YAML files (node descriptors). There are no *query*-like capabilities.
